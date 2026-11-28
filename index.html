@@ -294,6 +294,60 @@ html[data-design="epure"] .hero p.accroche{margin-left:0}
 html[data-design="epure"] .pastilles{justify-content:flex-start}
 
 </style>
+<style>
+  /* RELIEF (« neumorpho ») : appliqué à TOUS les styles, par-dessus chacun d'eux (décision de Fab, 28/11).
+     Un seul fond uni tiré du style (--neu) ; les blocs « sortent » du fond, les champs sont « creusés ». */
+  html[data-design]{
+    --neu:color-mix(in srgb,var(--nuit) 92%,var(--texte));
+    --relief:8px 8px 18px var(--neu-bas),-8px -8px 18px var(--neu-haut);
+    --relief-petit:4px 4px 10px var(--neu-bas),-4px -4px 10px var(--neu-haut);
+    --creux:inset 4px 4px 9px var(--neu-bas),inset -4px -4px 9px var(--neu-haut);
+    --reflet:inset 2px 2px 5px rgba(255,255,255,.3),inset -3px -3px 7px rgba(0,0,0,.2);
+  }
+  html[data-design][data-mode="jour"]{--neu-haut:color-mix(in srgb,var(--neu) 25%,#fff);--neu-bas:color-mix(in srgb,var(--neu) 80%,#000)}
+  html[data-design][data-mode="nuit"]{--neu-haut:color-mix(in srgb,var(--neu) 86%,#fff);--neu-bas:color-mix(in srgb,var(--neu) 45%,#000)}
+
+  html[data-design] :is(body,section.alt,.hero,.chiffres,footer){background:var(--neu)}
+  html[data-design] header{background:color-mix(in srgb,var(--neu) 94%,transparent);border:none;box-shadow:0 6px 14px -8px var(--neu-bas)}
+  html[data-design] :is(.chiffres,footer){border:none}
+  html[data-design] .chiffres{color:var(--texte)}
+  html[data-design] .chiffres small{color:var(--doux)}
+  html[data-design] .chiffres .big.orange{background:none;color:var(--orange);-webkit-text-fill-color:var(--orange)}
+
+  /* Blocs en relief */
+  html[data-design] :is(.carte,.offre,.pastille,.photo,.chiffres .grille>div,.post){
+    background-color:var(--neu);border:none;box-shadow:var(--relief);backdrop-filter:none}
+  html[data-design] section.alt .carte{background-color:var(--neu)}
+  html[data-design] .chiffres .grille>div{padding:18px 8px;border-radius:18px}
+  html[data-design] .photo{border:8px solid var(--neu)}
+  html[data-design] .pastille.plein{background:var(--orange)!important;color:var(--sur-orange);box-shadow:var(--relief),var(--reflet)}
+  html[data-design] .offre.vedette{outline:3px solid var(--orange);outline-offset:-3px}
+  html[data-design] :is(.carte,a.offre):hover{box-shadow:12px 12px 24px var(--neu-bas),-12px -12px 24px var(--neu-haut)}
+
+  /* Champs creusés */
+  html[data-design] .grille-insta .case{background:var(--neu);border:none;box-shadow:var(--creux)}
+  html[data-design] .tag{background:var(--neu);color:var(--texte);box-shadow:var(--creux)}
+  html[data-design] .frise:before{width:6px;left:7px;border-radius:6px;background:var(--neu);box-shadow:var(--creux)}
+  html[data-design] .etape:before{border:none;background:var(--neu);box-shadow:var(--relief-petit);width:16px;height:16px;left:-28px}
+  html[data-design] .etape.fait:before{background:var(--orange)}
+
+  /* Boutons : en relief, enfoncés quand on appuie */
+  html[data-design] .btn{border:none;box-shadow:var(--relief-petit),var(--reflet);transition:transform .12s,box-shadow .12s}
+  html[data-design] .btn:active{box-shadow:inset 4px 4px 9px rgba(0,0,0,.35),inset -3px -3px 6px rgba(255,255,255,.2)}
+  html[data-design] .btn.ligne{background:var(--neu);color:var(--orange);box-shadow:var(--relief-petit)}
+  html[data-design] .btn.ligne:active{box-shadow:var(--creux)}
+  html[data-design] :is(.regl,.onglet,.reseaux a,.styles){background:var(--neu);border:none;box-shadow:var(--relief-petit)}
+  html[data-design] :is(.regl,.onglet):active,
+  html[data-design] .onglet[aria-selected="true"]{background:var(--neu);color:var(--orange);box-shadow:var(--creux)}
+  html[data-design] .icone{box-shadow:var(--relief-petit),var(--reflet)}
+  /* Logo : une tuile en relief ; en jour le blanc de l'image se fond dans la tuile, en nuit la plaque blanche reste */
+  html[data-design] .marque .tuile{display:grid;place-items:center;padding:5px;border-radius:14px;background:var(--neu);box-shadow:var(--relief-petit)}
+  html[data-design] .marque img{display:block;height:36px;padding:2px;border-radius:9px}
+  html[data-design][data-mode="jour"] .marque img{mix-blend-mode:multiply}
+
+  /* Les prises du bandeau d'accueil sortent du mur */
+  html[data-design] .hero svg.mur g{filter:drop-shadow(3px 4px 3px var(--neu-bas)) drop-shadow(-2px -2px 2px var(--neu-haut))}
+</style>
 <script>try{const D={"flashy": {"nom": "Flashy", "mode": "nuit"}, "orange": {"nom": "Orange", "mode": "nuit"}, "epure": {"nom": "Épuré", "mode": "jour"}};const h=document.documentElement;let d=new URLSearchParams(location.search).get('design');if(!D[d]){d=localStorage.getItem('pb-design')}if(!D[d]){d='flashy'}h.dataset.design=d;h.dataset.mode=localStorage.getItem('pb-mode')||D[d].mode}catch(e){document.documentElement.dataset.design='flashy';document.documentElement.dataset.mode='nuit'}</script>
 </head>
 <body>
@@ -301,7 +355,7 @@ html[data-design="epure"] .pastilles{justify-content:flex-start}
 
 <header>
   <div class="wrap">
-    <a class="marque" translate="no" data-nt href="#"><img src="logo.png" alt="Logo Pechabloc"><span>Pecha<span class="orange">bloc</span></span></a>
+    <a class="marque" translate="no" data-nt href="#"><div class="tuile"><img src="logo.png" alt="Logo Pechabloc"></div><span>Pecha<span class="orange">bloc</span></span></a>
     <nav>
       <a href="#mur">Le mur</a><a href="#club">Le club</a><a href="#actus">Ça bouge !</a><a href="#astuces">Astuces</a><a href="#adherer">Adhérer</a><a href="#contact">Contact</a>
     </nav>
@@ -415,8 +469,7 @@ html[data-design="epure"] .pastilles{justify-content:flex-start}
 <!-- ÇA BOUGE ! et ASTUCES : alimentées par Instagram (insta/posts.json, trié chaque matin par insta/tri.py) -->
 <section id="actus">
   <div class="wrap">
-    <div class="titre"><div class="surtitre">La vie du club</div><h2>Ça <span class="orange">bouge !</span></h2>
-      <p>Sorties, soirées, compétitions, nouveaux blocs : tout passe par notre Instagram, et s'affiche ici automatiquement.</p></div>
+    <div class="titre"><div class="surtitre">La vie du club</div><h2>Ça <span class="orange">bouge !</span></h2></div>
     <div class="grille-insta" id="grille-ca_bouge"></div>
     <button type="button" class="btn ligne plus" id="plus-ca_bouge" hidden>Voir plus</button>
     <p class="note"><a class="btn" id="btn-insta" href="#">Suivre Pechabloc sur Instagram</a></p>
@@ -582,7 +635,6 @@ html[data-design="epure"] .pastilles{justify-content:flex-start}
     "Un mur pensé pour":"A wall built to", "accueillir des compétitions":"host competitions",
     "Avec ses 5 mètres, le mur pourrait recevoir des rencontres de bloc régionales. Une belle occasion de faire venir les grimpeurs de toute la région à Péchabou.":"At 5 metres high, the wall could host regional bouldering events, a great way to bring climbers from all over the region to Péchabou.",
     "La vie du club":"Club life",
-    "Sorties, soirées, compétitions, nouveaux blocs : tout passe par notre Instagram, et s'affiche ici automatiquement.":"Trips, evenings, competitions, new problems: it all goes on our Instagram and shows up here automatically.",
     "Pour bien grimper":"Climb better", "Astuces &":"Tips &", "Ça":"What's", "bouge !":"on", "bons réflexes":"good habits",
     "Les trucs de grimpe et les règles de sécurité partagés par le club, à revoir quand tu veux.":"Climbing tips and safety rules shared by the club, to look back at whenever you like.",
     "💡 Astuces":"💡 Tips", "🛡️ Bons réflexes":"🛡️ Good habits", "Voir plus":"See more",
