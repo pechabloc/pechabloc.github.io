@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="anime">
+<html lang="fr" class="anime" data-pierre="043" data-force="fort">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -355,8 +355,107 @@ html[data-design="epure"] .pastilles{justify-content:flex-start}
   html[data-design] .hero svg.mur g{filter:drop-shadow(3px 4px 3px var(--neu-bas)) drop-shadow(-2px -2px 2px var(--neu-haut))}
 </style>
 <script>try{const D={"flashy": {"nom": "Flashy", "mode": "nuit"}, "orange": {"nom": "Orange", "mode": "nuit"}, "epure": {"nom": "Épuré", "mode": "jour"}};const h=document.documentElement;let d=new URLSearchParams(location.search).get('design');if(!D[d]){d=localStorage.getItem('pb-design')}if(!D[d]){d='flashy'}h.dataset.design=d;h.dataset.mode=localStorage.getItem('pb-mode')||D[d].mode}catch(e){document.documentElement.dataset.design='flashy';document.documentElement.dataset.mode='nuit'}</script>
+<style>
+/* PIERRE (Rock 043, intensité forte) + texte gravé + formules à égalité — validé par Fab le 28/11 sur l'essai
+   communication/site/essai_texture_pierre/. Textures : ambientCG Rock043S (CC0), relief éclairé haut-gauche. */
+/* ===== CHOIX A DE FAB (28/11) : les deux formules d'adhésion à égalité ===== */
+/* plus de mise en avant d'Adultes (cadre orange, coins carrés en Flashy) */
+html[data-design] .offre.vedette:not(#x){outline:none;border:none;border-image:none;border-radius:18px}
+/* « J'inscris mon enfant » devient un bouton principal, comme « J'adhère — Adultes » */
+html[data-design] .offre .btn.ligne:not(#x){background-color:var(--orange);color:var(--sur-orange);box-shadow:var(--relief-petit),var(--reflet)}
+html[data-design="flashy"] .offre .btn.ligne:not(#x){background-color:transparent;background-image:linear-gradient(90deg,var(--orange),var(--orange2))}
+/* ===== TEXTURE PIERRE ===== */
+html[data-pierre="027"]{--pierre-taille:300px;--pierre-doux:url(images/pierre/rock027_texte.webp);--pierre-leger:url(images/pierre/rock027_leger.webp)}
+html[data-pierre="043"]{--pierre-taille:340px;--pierre-doux:url(images/pierre/rock043_texte.webp);--pierre-leger:url(images/pierre/rock043_leger.webp)}
+html[data-pierre="027"][data-force="leger"]{--pierre:url(images/pierre/rock027_leger.webp)}
+html[data-pierre="027"][data-force="moyen"]{--pierre:url(images/pierre/rock027_moyen.webp)}
+html[data-pierre="027"][data-force="fort"]{--pierre:url(images/pierre/rock027_fort.webp)}
+html[data-pierre="043"][data-force="leger"]{--pierre:url(images/pierre/rock043_leger.webp)}
+html[data-pierre="043"][data-force="moyen"]{--pierre:url(images/pierre/rock043_moyen.webp)}
+html[data-pierre="043"][data-force="fort"]{--pierre:url(images/pierre/rock043_fort.webp)}
+html[data-force="leger"]{--pierre-op:.45}html[data-force="moyen"]{--pierre-op:.6}html[data-force="fort"]{--pierre-op:.75}
+/* Titre : la pierre est mélangée à la couleur des lettres, puis découpée à la forme du texte */
+html[data-pierre]:not([data-pierre="0"]) .hero h1{
+  background-image:var(--pierre),linear-gradient(currentColor,currentColor);
+  background-size:var(--pierre-taille) auto,100% 100%;background-blend-mode:hard-light;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(-1px -1px 0 rgba(255,255,255,.45))
+         drop-shadow(1px 1px 0 rgba(0,0,0,.28)) drop-shadow(1px 1px 0 rgba(0,0,0,.28)) drop-shadow(1px 1px 0 rgba(0,0,0,.28))
+         drop-shadow(1px 1px 0 rgba(0,0,0,.28)) drop-shadow(4px 6px 6px rgba(0,0,0,.45))}
+html[data-pierre]:not([data-pierre="0"]) .hero h1 .orange{
+  background-image:var(--pierre),linear-gradient(90deg,var(--orange),var(--orange2,var(--orange)));
+  background-size:var(--pierre-taille) auto,100% 100%;background-blend-mode:hard-light;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
+/* TOUS les éléments en relief ou creusés : la pierre est mélangée à leur couleur de fond (lumière dure) */
+html[data-pierre]:not([data-pierre="0"]) :is(.carte,.offre,.pastille,.chiffres .grille>div,.post,.btn,.regl,.onglet,.reseaux a,.styles,
+  .icone,.grille-insta .case,.tag),
+html[data-pierre]:not([data-pierre="0"]) .frise:before,html[data-pierre]:not([data-pierre="0"]) .etape:before{
+  background-image:var(--pierre)!important;background-size:var(--pierre-taille) auto!important;background-blend-mode:hard-light!important}
+/* blocs avec des paragraphes : pierre toujours douce + halo autour du texte, pour la lecture */
+html[data-pierre]:not([data-pierre="0"]) :is(.carte,.offre,.post,.grille-insta .case):not(#x){background-image:var(--pierre-doux)!important}
+/* Gravure fine (tout le reste du texte posé sur du relief) : bord haut-gauche sombre, bord bas-droite clair,
+   + halo de la couleur du fond pour la lecture sur la pierre */
+html[data-pierre]:not([data-pierre="0"]) :is(.carte,.offre,.post) :is(p,li,small,.qui,.prix):not(#x),
+html[data-pierre]:not([data-pierre="0"]) :is(.grille-insta .case,.reseaux a):not(#x){
+  text-shadow:-1px -1px 0 rgba(0,0,0,.6),1px 1px 0 rgba(255,255,255,.28),0 0 6px var(--neu),0 0 12px var(--neu)}
+html[data-pierre]:not([data-pierre="0"]) :is(.btn,.onglet,.tag,.bientot,.regl):not(#x){
+  text-shadow:-1px -1px 0 rgba(0,0,0,.55),1px 1px 0 rgba(255,255,255,.3)!important}
+/* icônes dessinées (soleil / lune des réglages, icônes des cartes et des infos) : même gravure fine que le texte */
+html[data-pierre]:not([data-pierre="0"]) :is(.regl svg,.icone svg):not(#x){
+  filter:drop-shadow(-1px -1px 0 rgba(0,0,0,.6)) drop-shadow(1px 1px 0 rgba(255,255,255,.3))}
+/* feu tricolore : les pastilles de style sont creusées dans la pierre (trous peints) */
+html[data-pierre]:not([data-pierre="0"]) .p-style:not(#x){
+  box-shadow:inset 2px 2px 3px rgba(0,0,0,.65),inset -1px -1px 2px rgba(255,255,255,.4),-1px -1px 0 rgba(0,0,0,.35),1px 1px 0 rgba(255,255,255,.18)}
+/* boutons en dégradé : texte blanc bien détaché (halo sombre), gravure gardée */
+html[data-pierre]:not([data-pierre="0"]) :is(.btn:not(.ligne),.offre .btn):not(#x){font-weight:800;
+  text-shadow:-1px -1px 0 rgba(0,0,0,.55),1px 1px 0 rgba(255,255,255,.3),0 0 4px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.45)!important}
+/* étiquettes (Débutants, Confirmés…) : pierre légère, choix de Fab */
+html[data-pierre]:not([data-pierre="0"]) .tag:not(#x){background-image:var(--pierre-leger)!important}
+/* le bouton dégradé de Flashy garde son dégradé sous la pierre */
+html[data-pierre]:not([data-pierre="0"])[data-design="flashy"] :is(.btn:not(.ligne),.offre .btn){
+  background-image:var(--pierre),linear-gradient(90deg,var(--orange),var(--orange2))!important;background-size:var(--pierre-taille) auto,100% 100%!important}
+/* biseau de pierre sur les blocs : arête claire en haut-gauche, sombre en bas-droite */
+html[data-pierre]:not([data-pierre="0"]){--biseau:inset 3px 3px 4px rgba(255,255,255,.22),inset -4px -4px 7px rgba(0,0,0,.35)}
+html[data-pierre]:not([data-pierre="0"]) :is(.carte,.offre,.pastille,.chiffres .grille>div,.post){box-shadow:var(--relief),var(--biseau)}
+html[data-pierre]:not([data-pierre="0"]) :is(.btn:not(.ligne),.icone){box-shadow:var(--relief-petit),var(--biseau)}
+/* Texte GRAVÉ dans la pierre : la lettre prend la pierre (couleur gardée, comme une peinture au fond du creux),
+   ombre intérieure sur le bord haut-gauche du creux, reflet sur le bord bas-droite (filtres SVG #grave / #grave-fin) */
+html[data-pierre]:not([data-pierre="0"]) :is(.chiffres .big,.pastille .big,.carte h3):not(#x){
+  background:var(--pierre-doux) 0 0/var(--pierre-taille) auto,linear-gradient(currentColor,currentColor)!important;
+  background-blend-mode:hard-light!important;-webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:url(#grave)}
+html[data-pierre]:not([data-pierre="0"]) :is(.chiffres small,.pastille small):not(#x){filter:url(#grave-fin);
+  color:var(--texte)!important;font-weight:800;
+  text-shadow:0 0 3px var(--neu),0 0 6px var(--neu),0 0 10px var(--neu),0 0 16px var(--neu)}
+html[data-pierre]:not([data-pierre="0"]) .pastille.plein small:not(#x){color:var(--sur-orange)!important;
+  text-shadow:0 0 3px var(--orange),0 0 6px var(--orange),0 0 10px var(--orange)}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="grave" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feComponentTransfer in="SourceAlpha" result="hors"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="hors" dx="3" dy="3"/><feGaussianBlur stdDeviation="1.6" result="o1"/>
+    <feFlood flood-color="#000" flood-opacity=".9"/><feComposite in2="o1" operator="in"/>
+    <feComposite in2="SourceAlpha" operator="in" result="ombre"/>
+    <feOffset in="hors" dx="-1.5" dy="-1.5"/><feGaussianBlur stdDeviation=".8" result="r1"/>
+    <feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="r1" operator="in"/>
+    <feComposite in2="SourceAlpha" operator="in" result="reflet"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values=".82 0 0 0 0  0 .82 0 0 0  0 0 .82 0 0  0 0 0 1 0" result="fond"/>
+    <feMerge><feMergeNode in="fond"/><feMergeNode in="ombre"/><feMergeNode in="reflet"/></feMerge>
+  </filter>
+  <filter id="grave-fin" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+    <feComponentTransfer in="SourceAlpha" result="hors"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="hors" dx="1" dy="1"/><feGaussianBlur stdDeviation=".5" result="o1"/>
+    <feFlood flood-color="#000" flood-opacity=".8"/><feComposite in2="o1" operator="in"/>
+    <feComposite in2="SourceAlpha" operator="in" result="ombre"/>
+    <feOffset in="hors" dx="-.7" dy="-.7"/><feFlood flood-color="#fff" flood-opacity=".4"/>
+    <feComposite in2="hors" operator="in"/><feOffset dx="-.7" dy="-.7"/>
+    <feComposite in2="SourceAlpha" operator="in" result="reflet"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ombre"/><feMergeNode in="reflet"/></feMerge>
+  </filter>
+</defs></svg>
 
 
 <header>
@@ -500,17 +599,17 @@ html[data-design="epure"] .pastilles{justify-content:flex-start}
     <div class="titre"><div class="surtitre">Adhérer</div><h2>C'est pour <span class="orange">tout le monde</span></h2>
       <p>Une adhésion = la licence FFME (qui comprend l'assurance) + la cotisation du club. Tout se fera en ligne sur HelloAsso.</p></div>
     <div class="offres">
-      <a class="offre vedette adhesion" href="#">
-        <div class="qui">Adultes</div>
-        <div class="prix">Tarif <span class="bientot">bientôt</span></div>
-        <ul><li>Licence FFME et assurance</li><li>Accès au mur sur les créneaux adultes</li><li>Créneaux libres</li></ul>
-        <span class="btn">J'adhère — Adultes →</span>
-      </a>
       <a class="offre adhesion" href="#">
         <div class="qui">Jeunes</div>
         <div class="prix">Tarif <span class="bientot">bientôt</span></div>
         <ul><li>Licence FFME et assurance</li><li>Cours encadrés par un diplômé d'État</li><li>Dès septembre 2027</li></ul>
         <span class="btn ligne">J'inscris mon enfant →</span>
+      </a>
+      <a class="offre vedette adhesion" href="#">
+        <div class="qui">Adultes</div>
+        <div class="prix">Tarif <span class="bientot">bientôt</span></div>
+        <ul><li>Licence FFME et assurance</li><li>Accès au mur sur les créneaux adultes</li><li>Créneaux libres</li></ul>
+        <span class="btn">J'adhère — Adultes →</span>
       </a>
     </div>
     <p class="note"><a class="btn ligne adhesion" href="#">Pré-inscription sur HelloAsso</a></p>
