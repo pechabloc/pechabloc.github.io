@@ -430,6 +430,26 @@ html[data-pierre]:not([data-pierre="0"]) :is(.chiffres small,.pastille small):no
   text-shadow:0 0 3px var(--neu),0 0 6px var(--neu),0 0 10px var(--neu),0 0 16px var(--neu)}
 html[data-pierre]:not([data-pierre="0"]) .pastille.plein small:not(#x){color:var(--sur-orange)!important;
   text-shadow:0 0 3px var(--orange),0 0 6px var(--orange),0 0 10px var(--orange)}
+
+/* ===== PIERRE NATURELLE (Fab, 28/11) : même rendu que les icônes Maison des Sports / Horaires / Contact =====
+   pierre grise sans teinte (fond transparent sous la pierre), contenu blanc gravé + halo sombre ; l'élément actif reste orange */
+html[data-pierre]:not([data-pierre="0"]) :is(.regl,.styles,.reseaux a,.onglet,.btn.ligne:not(.offre .btn)):not(#x){
+  background-color:transparent!important;color:#fff!important}
+html[data-pierre]:not([data-pierre="0"]) :is(.regl,.onglet,.btn.ligne:not(.offre .btn)):not(#x){
+  font-weight:800;text-shadow:-1px -1px 0 rgba(0,0,0,.6),1px 1px 0 rgba(255,255,255,.3),0 0 4px rgba(0,0,0,.6),0 0 9px rgba(0,0,0,.45)!important}
+html[data-pierre]:not([data-pierre="0"]) :is(.regl b,.onglet[aria-selected="true"]):not(#x):not(#y){color:var(--orange)!important}
+html[data-pierre]:not([data-pierre="0"]) .regl .sep:not(#x){opacity:.6}
+/* onglet choisi : enfoncé, mais avec une ombre douce pour garder la pierre claire */
+html[data-pierre]:not([data-pierre="0"]) .onglet:not(#x){box-shadow:var(--relief-petit),var(--biseau);transition:transform .12s,box-shadow .12s}
+/* ENFONCÉ AU CLIC (Fab, 28/11) : tous les boutons s'enfoncent comme les onglets quand on appuie */
+html[data-pierre]:not([data-pierre="0"]) :is(.btn,.regl,.reseaux a){transition:transform .1s,box-shadow .1s}
+html[data-pierre]:not([data-pierre="0"]) :is(.btn:active,.offre:active .btn,.regl:active,.reseaux a:active):not(#x):not(#y){transform:scale(.96);
+  box-shadow:inset 5px 5px 9px rgba(0,0,0,.75),inset -3px -3px 6px rgba(255,255,255,.3),inset 0 0 0 100px rgba(0,0,0,.22)!important}
+html[data-pierre]:not([data-pierre="0"])[data-design="flashy"] :is(.btn:active,.offre:active .btn):not(#x):not(#y){transform:skew(-6deg) scale(.96)}
+html[data-pierre]:not([data-pierre="0"]) :is(.onglet[aria-selected="true"],.onglet:active):not(#x):not(#y){transform:scale(.96);
+  box-shadow:inset 5px 5px 9px rgba(0,0,0,.75),inset -3px -3px 6px rgba(255,255,255,.3),inset 0 0 0 100px rgba(0,0,0,.22)}
+html[data-pierre]:not([data-pierre="0"]) :is(.regl svg,.reseaux a svg):not(#x){stroke:#fff;
+  filter:drop-shadow(-1px -1px 0 rgba(0,0,0,.6)) drop-shadow(1px 1px 0 rgba(255,255,255,.3)) drop-shadow(0 0 3px rgba(0,0,0,.5))}
 </style>
 </head>
 <body>
